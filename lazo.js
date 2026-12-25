@@ -143,7 +143,7 @@ function pintar(){const n=n_(),na=n-REL-.16;gl.viewport(0,0,cv.width,cv.height);
     sprite('nudo',430,738,[471.5,786],1+m*.5,1+m*.3,-m*2.6,1-mz(.10,.62,m),.16*m-2.1*m*m)}
   if(n>.7){gl.useProgram(PP.p);gl.uniform1f(PP.u('uN'),n);gl.uniform1f(PP.u('uT'),T);gl.uniform1f(PP.u('uAsp'),asp);gl.uniform1f(PP.u('uDpr'),dpr);gl.bindVertexArray(vP);gl.drawArrays(gl.POINTS,0,NP)}gl.bindVertexArray(null)}
 let ant=0,len=0,cu=0;const prueba=location.hash==='#prueba';
-function cuadro(k){if(prueba)return;const dt=Math.min(.05,(k-ant)/1000||.016);ant=k;avanza(dt);pintar();len+=dt;if(++cu===30){if(len/cu>.024&&cal>.55){cal*=.8;medir()}len=cu=0}
+function cuadro(k){if(prueba)return;const dt=Math.min(.05,(k-ant)/1000||.016);ant=k;avanza(dt);pintar();len+=dt;if(++cu===30){if(len/cu>.024&&cal>.55){cal*=.8;medir();pintar()}len=cu=0}
   if(t0>=0&&T-t0>FINZ){avisa('lazo:fin');return}requestAnimationFrame(cuadro)}
 function abrir(){if(T<.5||t0>=0)return;t0=T;esc.classList.add('abierto');avisa('lazo:abre')}
 function reinicio(){T=0;t0=-1;cad=null;portada=false;esc.classList.remove('abierto','ido')}
